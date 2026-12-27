@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  getLangFromUrl,
+  getLangStaticPaths,
+  useTranslation,
+} from "@i18n/utils.ts";
+
+export const getStaticPaths =
+  (() => getLangStaticPaths()) satisfies GetStaticPaths;
+
+const t = useTranslation(getLangFromUrl(Astro.url));
+---
+<BaseLayout>
+  <nav>{t("nav.projects")}</nav>
+</BaseLayout>
